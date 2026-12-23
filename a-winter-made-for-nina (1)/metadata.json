@@ -1,0 +1,6 @@
+{
+  "name": "A Winter Made for Nina",
+  "description": "A Little Universe of Christmas and New Year Magic — an interactive winter fairytale created for Nina (2026–2027).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

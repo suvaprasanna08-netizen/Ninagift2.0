@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Lora", Georgia, serif;
+  --font-hand: "Marck Script", "Cormorant Garamond", cursive;
+  --color-midnight: #080f1d;
+  --color-midnight-soft: #101b31;
+  --color-forest: #0e241c;
+  --color-burgundy: #5c1726;
+  --color-burgundy-bright: #7d2236;
+  --color-gold: #d8b778;
+  --color-gold-bright: #edd19a;
+  --color-ivory: #f7f1e5;
+  --color-parchment: #fbf5ea;
+  --color-rose-dust: #d4a5a8;
+  --color-lavender-soft: #b8b3d1;
+}
+
+:root {
+  color-scheme: dark;
+  --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html,
+body {
+  background-color: #080f1d;
+  color: #f7f1e5;
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-serif-display);
+}
+
+.font-handwriting {
+  font-family: var(--font-hand);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Gentle bespoke fairytale keyframe animations (compositor-only) */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes floatLantern {
+  0% { transform: translateY(0px) translateX(0px); opacity: 0; }
+  12% { opacity: 0.95; }
+  50% { transform: translateY(-48vh) translateX(18px); opacity: 0.9; }
+  100% { transform: translateY(-96vh) translateX(-12px); opacity: 0; }
+}
+
+@keyframes swayGentle {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.5deg); }
+}
+
+@keyframes twinkleStar {
+  0%, 100% { opacity: 0.45; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.14); }
+}
+
+@keyframes shimmerGold {
+  0% { opacity: 0.65; }
+  50% { opacity: 1; }
+  100% { opacity: 0.65; }
+}
+
+@keyframes trainMove {
+  0% { transform: translateX(-220px); }
+  100% { transform: translateX(calc(100vw + 240px)); }
+}
+
+@keyframes foxWalk {
+  0% { transform: translateX(-140px) scaleX(1); }
+  49% { transform: translateX(calc(100vw + 140px)) scaleX(1); }
+  50% { transform: translateX(calc(100vw + 140px)) scaleX(-1); }
+  99% { transform: translateX(-140px) scaleX(-1); }
+  100% { transform: translateX(-140px) scaleX(1); }
+}
+
+@keyframes bobStep {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes slideAcross {
+  0% { transform: translateX(0px) rotate(0deg); }
+  30% { transform: translateX(110px) rotate(-14deg) translateY(8px); }
+  60% { transform: translateX(-60px) rotate(8deg) translateY(4px); }
+  100% { transform: translateX(0px) rotate(0deg); }
+}
+
+@keyframes waveArm {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-28deg); }
+  50% { transform: rotate(14deg); }
+  75% { transform: rotate(-24deg); }
+}
+
+@keyframes noteFloat {
+  0% { transform: translateY(0px) translateX(0px) rotate(-6deg); opacity: 0; }
+  15% { opacity: 0.95; }
+  100% { transform: translateY(-130px) translateX(26px) rotate(14deg); opacity: 0; }
+}
+
+@keyframes flameFlicker {
+  0%, 100% { transform: scaleY(1) scaleX(1); opacity: 0.92; }
+  33% { transform: scaleY(1.09) scaleX(0.95); opacity: 1; }
+  66% { transform: scaleY(0.93) scaleX(1.04); opacity: 0.85; }
+}
+
+@keyframes fadeRise {
+  0% { opacity: 0; transform: translateY(16px); }
+  100% { opacity: 1; transform: translateY(0px); }
+}
+
+@keyframes paperReveal {
+  0% { opacity: 0; transform: translateY(22px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0px) scale(1); }
+}
+
+.animate-float-slow { animation: floatSlow 6s ease-in-out infinite; }
+.animate-sway { animation: swayGentle 5s ease-in-out infinite; transform-origin: top center; }
+.animate-twinkle { animation: twinkleStar 3.4s ease-in-out infinite; }
+.animate-shimmer { animation: shimmerGold 2.8s ease-in-out infinite; }
+.animate-fade-rise { animation: fadeRise 0.65s var(--ease-silk) forwards; }
+.animate-paper-reveal { animation: paperReveal 0.55s var(--ease-silk) forwards; }
+.animate-flame { animation: flameFlicker 1.3s ease-in-out infinite; transform-origin: bottom center; }
+.animate-note-float { animation: noteFloat 2.8s ease-out forwards; }
+.animate-bob { animation: bobStep 0.55s ease-in-out infinite; }
+.animate-wave { animation: waveArm 0.9s ease-in-out; transform-origin: 65% 80%; }
+.animate-slide-penguin { animation: slideAcross 2.1s var(--ease-silk); }
+.animate-train-distant { animation: trainMove 34s linear infinite; }
+.animate-fox-stroll { animation: foxWalk 46s linear infinite; }
+
+.paper-texture {
+  background-color: #fbf5ea;
+  background-image:
+    radial-gradient(rgba(122, 92, 62, 0.06) 1px, transparent 0),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(235, 221, 198, 0.25) 100%);
+  background-size: 22px 22px, 100% 100%;
+}
+
+.gold-hairline {
+  border-color: rgba(216, 183, 120, 0.24);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-sway,
+  .animate-twinkle,
+  .animate-shimmer,
+  .animate-flame,
+  .animate-bob,
+  .animate-train-distant,
+  .animate-fox-stroll {
+    animation: none !important;
+  }
+}
+
+/* Custom luxury scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #080f1d;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(216, 183, 120, 0.3);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(216, 183, 120, 0.5);
+}
